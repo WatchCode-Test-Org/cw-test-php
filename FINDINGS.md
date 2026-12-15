@@ -1,12 +1,13 @@
 # Planted findings: cw-test-php
 
-53 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+66 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 8 |
 | SCA | 4 |
 | CBOM | 14 |
+| AI-BOM | 13 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -51,6 +52,24 @@
 | cbom-13 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-14 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
 
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | gpt-4o-mini | `qa-fixtures/ai/ai_use.php:14` |
+| aibom-02 | Model | text-embedding-3-small | `qa-fixtures/ai/ai_use.php:17` |
+| aibom-03 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/ai_use.php:23` |
+| aibom-04 | Model | llama3.1:8b | `qa-fixtures/ai/ai_use.php:30` |
+| aibom-05 | Model | tiny-qa.gguf | `qa-fixtures/ai/models/tiny-qa.gguf` |
+| aibom-06 | AI service | Anthropic API | `qa-fixtures/ai/ai_use.php:4` |
+| aibom-07 | AI service | OpenAI API | `qa-fixtures/ai/ai_use.php:5` |
+| aibom-08 | AI service | Ollama | `qa-fixtures/ai/ai_use.php:28` |
+| aibom-09 | AI service | Mistral AI API | `qa-fixtures/ai/ai_use.php:36` |
+| aibom-10 | Library | anthropic-ai/sdk 0.3.0 | `qa-fixtures/ai/ai_use.php:4` |
+| aibom-11 | Library | openai-php/client 0.18.0 | `qa-fixtures/ai/ai_use.php:5` |
+| aibom-12 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-13 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
+
 ## IaC: misconfigurations
 
 | # | CodeWatch rule | Finding | Location |
@@ -94,6 +113,8 @@ Safe code next to the flaws. A finding here is a false positive.
 
 - `qa-fixtures/sast/vulnerable.php:13`: Parameterized query (not CWE-89)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/ai_use.php:7`: Model name in a comment (not AI)
+- `qa-fixtures/ai/ai_use.php:8`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 
