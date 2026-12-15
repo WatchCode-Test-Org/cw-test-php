@@ -1,0 +1,9 @@
+{
+  "name": "qa/vulnerable-deps",
+  "require": {
+    "guzzlehttp/guzzle": "6.5.5",
+    "phpmailer/phpmailer": "5.2.16",
+    "twig/twig": "2.14.0",
+    "symfony/http-kernel": "4.4.0"
+  }
+}
